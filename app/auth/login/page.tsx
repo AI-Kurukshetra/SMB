@@ -1,11 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
+  return (
+    <Suspense fallback={<LoginPageFallback />}>
+      <LoginPageContent />
+    </Suspense>
+  );
+}
+
+function LoginPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect") ?? "/dashboard";
@@ -113,7 +121,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="input-base"
-                placeholder="••••••••"
+                placeholder="********"
               />
             </div>
             <button
@@ -121,12 +129,12 @@ export default function LoginPage() {
               disabled={loading}
               className="btn-primary w-full py-3"
             >
-              {loading ? "Signing in…" : "Log in"}
+              {loading ? "Signing in..." : "Log in"}
             </button>
           </form>
 
           <p className="mt-6 text-center text-sm text-[var(--muted)]">
-            Don&apos;t have an account?{" "}
+            Don't have an account?{" "}
             <Link href="/auth/signup" className="link">
               Sign up
             </Link>
@@ -138,6 +146,27 @@ export default function LoginPage() {
             ← Back to home
           </Link>
         </p>
+      </div>
+    </div>
+  );
+}
+
+function LoginPageFallback() {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--canvas)] px-4">
+      <div className="w-full max-w-md">
+        <div className="card">
+          <div className="mb-8">
+            <div className="h-4 w-24 animate-pulse rounded bg-[var(--surface)]" />
+            <div className="mt-6 h-8 w-32 animate-pulse rounded bg-[var(--surface)]" />
+            <div className="mt-2 h-4 w-48 animate-pulse rounded bg-[var(--surface)]" />
+          </div>
+          <div className="space-y-4">
+            <div className="h-12 w-full animate-pulse rounded bg-[var(--surface)]" />
+            <div className="h-12 w-full animate-pulse rounded bg-[var(--surface)]" />
+            <div className="h-12 w-full animate-pulse rounded bg-[var(--surface)]" />
+          </div>
+        </div>
       </div>
     </div>
   );
