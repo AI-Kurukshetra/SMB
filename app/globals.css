@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core palette */
+  --canvas: #f4f6f9;
+  --ink: #0f172a;
+  --ink-secondary: #1e293b;
+  --muted: #64748b;
+  --muted-light: #94a3b8;
+  --muted-faint: #cbd5e1;
+
+  /* Brand — teal/moss */
+  --moss: #0d9488;
+  --moss-deep: #0f766e;
+  --moss-light: #ccfbf1;
+  --moss-faint: #f0fdfa;
+
+  /* Surface */
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-focus: #0d9488;
+
+  /* Status */
+  --success: #10b981;
+  --success-bg: #ecfdf5;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --warning: #f59e0b;
+  --warning-bg: #fffbeb;
+
+  /* Shadows */
+  --shadow-xs:   0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-panel: 0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+  --shadow-soft:  0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+  --shadow-card:  0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --shadow-md:    0 20px 25px -5px rgb(0 0 0 / 0.07), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius:    0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /* Sidebar */
+  --sidebar-w: 15rem;
+  --sidebar-bg: #0f172a;
+  --sidebar-ink: #e2e8f0;
+  --sidebar-muted: #64748b;
+  --sidebar-active-bg: rgba(13, 148, 136, 0.15);
+  --sidebar-active-ink: #2dd4bf;
+  --sidebar-hover-bg: rgba(255,255,255,0.05);
+
+  /* Font */
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+@layer base {
+  html { @apply antialiased scroll-smooth; }
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+}
+
+@layer components {
+  /* ── Inputs ── */
+  .input-base {
+    @apply w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]
+      px-3.5 py-2.5 text-[var(--ink)] placeholder-[var(--muted-faint)] text-sm
+      transition-all focus:border-[var(--border-focus)] focus:outline-none focus:ring-2
+      focus:ring-teal-500/20 disabled:opacity-50;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[var(--radius)]
+      bg-[var(--moss)] px-4 py-2.5 text-sm font-semibold text-white
+      shadow-[var(--shadow-soft)] transition-all
+      hover:bg-[var(--moss-deep)] hover:shadow-[var(--shadow-card)]
+      focus:outline-none focus:ring-2 focus:ring-[var(--moss)] focus:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[var(--radius)]
+      border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5
+      text-sm font-semibold text-[var(--ink)] shadow-[var(--shadow-xs)]
+      transition-all hover:border-[var(--border-strong)] hover:bg-[var(--canvas)]
+      focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:ring-offset-2
+      active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-[var(--radius)]
+      px-3 py-2 text-sm font-medium text-[var(--muted)] transition-colors
+      hover:bg-[var(--border)] hover:text-[var(--ink)]
+      focus:outline-none focus:ring-2 focus:ring-teal-500/20;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface)]
+      p-6 shadow-[var(--shadow-panel)];
+  }
+  .card-sm {
+    @apply rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]
+      p-4 shadow-[var(--shadow-xs)];
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .badge-green {
+    @apply badge bg-emerald-100 text-emerald-800;
+  }
+  .badge-red {
+    @apply badge bg-red-100 text-red-700;
+  }
+  .badge-yellow {
+    @apply badge bg-amber-100 text-amber-700;
+  }
+  .badge-slate {
+    @apply badge bg-slate-100 text-slate-600;
+  }
+
+  /* ── Misc ── */
+  .link {
+    @apply text-[var(--moss)] font-medium underline-offset-2 hover:underline
+      hover:text-[var(--moss-deep)] transition-colors;
+  }
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest text-[var(--muted)];
+  }
+  .stat-value {
+    @apply font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl;
+  }
+  .stat-label {
+    @apply text-xs font-semibold uppercase tracking-widest text-[var(--muted)];
+  }
+}
+
+/* ── Account card gradients ── */
+.account-card-checking {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
+}
+.account-card-savings {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
+}
+.account-card-reserve {
+  background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%);
+}
+.account-card-operating {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 50%, #f59e0b 100%);
+}
+.account-card-default {
+  background: linear-gradient(135deg, #334155 0%, #475569 50%, #64748b 100%);
+}
+
+/* ── Sidebar ── */
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sidebar-ink);
+  transition: background 0.15s, color 0.15s;
+  opacity: 0.75;
+}
+.sidebar-nav-item:hover {
+  background: var(--sidebar-hover-bg);
+  opacity: 1;
+}
+.sidebar-nav-item.active {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-active-ink);
+  opacity: 1;
+}
+.sidebar-nav-item svg {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+}
